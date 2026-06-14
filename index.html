@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Yeduuuu ❤️</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&family=Shadows+Into+Light&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fdf6ec;
+    --peach:#ffd9c2;
+    --pink:#ffc2d1;
+    --blush:#ffb3c1;
+    --deep:#7a4a3b;
+    --warm:#c97b63;
+  }
+  *{font-family:'Patrick Hand', cursive;}
+  body{
+    background:
+      radial-gradient(circle at 10% 20%, #ffe9d6 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, #ffd4e0 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, #fff2e0 0%, transparent 60%),
+      #fdf6ec;
+    color:var(--deep);
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  /* paper texture */
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(122,74,59,0.07) 1px, transparent 0);
+    background-size: 22px 22px;
+    pointer-events:none;
+    z-index:0;
+  }
+  h1,h2,h3,.handwrite{font-family:'Caveat', cursive;}
+  .scribble{font-family:'Shadows Into Light', cursive;}
+  .kalam{font-family:'Kalam', cursive;}
+
+  .sticky-note{
+    background:#fff7c2;
+    padding:1.5rem;
+    border-radius:4px;
+    box-shadow: 2px 6px 18px rgba(122,74,59,0.18), inset 0 0 30px rgba(255,210,120,0.2);
+    position:relative;
+    transition: transform .4s ease;
+  }
+  .sticky-note::before{
+    content:'';
+    position:absolute; top:-12px; left:50%; transform:translateX(-50%) rotate(-3deg);
+    width:80px; height:24px;
+    background: rgba(255,180,150,0.55);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+  }
+  .sticky-pink{ background:#ffd1dc;}
+  .sticky-peach{ background:#ffd9bf;}
+  .sticky-cream{ background:#fff1c9;}
+  .sticky-mint{ background:#d4f1d4;}
+  .tilt-l{ transform: rotate(-2deg);}
+  .tilt-r{ transform: rotate(2deg);}
+  .tilt-l:hover, .tilt-r:hover{ transform: rotate(0deg) scale(1.02);}
+
+  .polaroid{
+    background:white;
+    padding:1rem 1rem 3rem;
+    border-radius:4px;
+    box-shadow: 3px 8px 24px rgba(122,74,59,0.2);
+  }
+
+  .doodle-btn{
+    background: linear-gradient(135deg,#ffb3c1,#ffd9c2);
+    color: var(--deep);
+    border: 2.5px dashed #c97b63;
+    padding: 0.9rem 2rem;
+    border-radius: 999px;
+    font-family:'Caveat', cursive;
+    font-size: 1.5rem;
+    font-weight:700;
+    cursor:pointer;
+    transition: all .3s ease;
+    box-shadow: 0 6px 0 rgba(201,123,99,0.35), 0 8px 18px rgba(122,74,59,0.15);
+  }
+  .doodle-btn:hover{
+    transform: translateY(-2px) rotate(-1deg);
+    box-shadow: 0 8px 0 rgba(201,123,99,0.35), 0 12px 22px rgba(122,74,59,0.2);
+  }
+  .doodle-btn:active{ transform: translateY(2px);}
+
+  .tag{
+    display:inline-block;
+    background:#ffe2cc;
+    border:2px dashed #c97b63;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    margin: 0.4rem;
+    font-family:'Caveat',cursive;
+    font-size:1.3rem;
+    font-weight:600;
+    transform: rotate(var(--r,0deg));
+    transition: transform .3s ease;
+  }
+  .tag:hover{ transform: rotate(0) scale(1.08);}
+
+  /* floating hearts/stars */
+  .float-deco{
+    position:absolute;
+    font-size:1.5rem;
+    pointer-events:none;
+    animation: float 6s ease-in-out infinite;
+    opacity:0.7;
+  }
+  @keyframes float{
+    0%,100%{ transform: translateY(0) rotate(0);}
+    50%{ transform: translateY(-15px) rotate(8deg);}
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:.3; transform:scale(1);}
+    50%{ opacity:1; transform:scale(1.3);}
+  }
+  .twinkle{ animation: twinkle 2.5s ease-in-out infinite;}
+
+  .heart-beat{ animation: beat 1.4s ease-in-out infinite;}
+  @keyframes beat{
+    0%,100%{ transform:scale(1);}
+    50%{ transform:scale(1.15);}
+  }
+
+  /* reveal */
+  .hidden-blur{ filter: blur(10px); transition: filter .8s ease;}
+  .revealed{ filter: blur(0);}
+
+  .fade-in{ opacity:0; transform: translateY(20px); transition: all .8s ease;}
+  .fade-in.show{ opacity:1; transform: translateY(0);}
+
+  .breaking-banner{
+    background: linear-gradient(90deg,#c0392b,#e74c3c);
+    color:#fff;
+    font-family:'Patrick Hand',cursive;
+    font-weight:700;
+    letter-spacing:2px;
+    padding: 0.4rem 1rem;
+    display:inline-block;
+    border-radius:6px;
+    animation: pulseRed 1.6s infinite;
+  }
+  @keyframes pulseRed{
+    0%,100%{ box-shadow: 0 0 0 0 rgba(231,76,60,0.6);}
+    50%{ box-shadow: 0 0 0 14px rgba(231,76,60,0);}
+  }
+
+  .marker-line{
+    background-image: linear-gradient(transparent 60%, #ffd6a8 60%);
+    padding: 0 4px;
+  }
+
+  .underline-wavy{
+    text-decoration: underline wavy #ff8aa8;
+    text-underline-offset: 6px;
+  }
+
+  .stamp{
+    border: 3px solid #c97b63;
+    color: #c97b63;
+    padding: 0.5rem 1rem;
+    transform: rotate(-8deg);
+    display:inline-block;
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    font-size:1.5rem;
+    border-radius: 6px;
+    opacity:0.85;
+  }
+
+  .tape{
+    position:absolute;
+    width:100px; height:28px;
+    background: rgba(255,200,160,0.6);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  }
+
+  .big-line{
+    font-family:'Caveat', cursive;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height:1.15;
+    color: var(--deep);
+  }
+
+  .champa{
+    font-family:'Caveat',cursive;
+    font-weight:700;
+    font-size: clamp(3rem, 11vw, 8rem);
+    background: linear-gradient(135deg,#e74c3c,#c0392b,#8b3a2a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 6px 30px rgba(231,76,60,0.25);
+    animation: shake .7s ease-in-out infinite;
+  }
+  @keyframes shake{
+    0%,100%{ transform: rotate(-2deg) scale(1);}
+    25%{ transform: rotate(2deg) scale(1.04);}
+    75%{ transform: rotate(-3deg) scale(1.02);}
+  }
+
+  .messageBox{
+    min-height:90px;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    font-family:'Caveat', cursive;
+    font-size:1.7rem;
+    color: var(--deep);
+    transition: opacity .4s ease;
+  }
+
+  .scroll-section{ position:relative; z-index:1;}
+
+  .ribbon{
+    background: #ffb3c1;
+    color: #7a4a3b;
+    padding: 0.5rem 1.5rem;
+    display:inline-block;
+    font-family:'Caveat',cursive;
+    font-size: 1.6rem;
+    font-weight:700;
+    border-radius: 4px;
+    box-shadow: 2px 4px 0 #c97b63;
+    transform: rotate(-2deg);
+  }
+
+  .doodle-svg{ position:absolute; pointer-events:none; opacity:0.6;}
+
+  .scribble-arrow{
+    font-family:'Caveat',cursive;
+    color: var(--warm);
+    font-size:1.3rem;
+    transform: rotate(-15deg);
+    display:inline-block;
+  }
+
+  details summary{ list-style:none; cursor:pointer;}
+  details summary::-webkit-details-marker{ display:none;}
+
+  .ticket{
+    background: repeating-linear-gradient(90deg, #fff 0 20px, #fff5e6 20px 22px);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(122,74,59,0.15);
+    padding: 1.5rem;
+  }
+
+  ::selection{ background:#ffb3c1; color:#7a4a3b;}
+</style>
+</head>
+<body>
+
+<!-- floating decorations -->
+<div class="float-deco" style="top:5%; left:5%;">⭐</div>
+<div class="float-deco twinkle" style="top:8%; right:8%;">✨</div>
+<div class="float-deco" style="top:25%; left:3%; animation-delay:1s;">💗</div>
+<div class="float-deco twinkle" style="top:40%; right:5%; animation-delay:.5s;">🌸</div>
+<div class="float-deco" style="bottom:20%; left:6%; animation-delay:2s;">⭐</div>
+<div class="float-deco twinkle" style="bottom:10%; right:7%; animation-delay:1.5s;">💖</div>
+
+<main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-24">
+
+  <!-- HERO -->
+  <section class="scroll-section text-center pt-8 relative">
+    <div class="absolute -top-2 left-1/2 -translate-x-1/2 tape" style="transform:translateX(-50%) rotate(-3deg);"></div>
+    <div class="ribbon mb-6">a little corner of the internet 🌷</div>
+    <h1 class="text-6xl md:text-8xl font-bold mb-4" style="color:#c97b63;">
+      Dear Yeduuuu <span class="heart-beat inline-block">❤️</span>
+    </h1>
+    <p class="kalam text-lg md:text-xl max-w-2xl mx-auto mb-2 italic">
+      This little corner of the internet exists because somebody
+      has been forgetting how amazing she is lately.
+    </p>
+    <p class="scribble text-xl mt-6" style="color:var(--warm)">(yes, that somebody is you 👀)</p>
+
+    <div class="mt-10 flex flex-col items-center gap-3">
+      <span class="scribble-arrow">↓ go on then ↓</span>
+      <button onclick="document.getElementById('why').scrollIntoView({behavior:'smooth'})" class="doodle-btn">
+        Fine. I'll read it 🙄
+      </button>
+    </div>
+  </section>
+
+  <!-- WHY ARE WE HERE -->
+  <section id="why" class="scroll-section fade-in">
+    <div class="text-center mb-8">
+      <span class="ribbon">WHY ARE WE HERE?</span>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-6">
+      <div class="sticky-note sticky-pink tilt-l">
+        <p class="handwrite text-3xl mb-1">Reason #1</p>
+        <p class="text-xl">You're doubting yourself.</p>
+      </div>
+      <div class="sticky-note sticky-peach tilt-r">
+        <p class="handwrite text-3xl mb-1">Reason #2</p>
+        <p class="text-xl">You're forgetting everything you've done.</p>
+      </div>
+      <div class="sticky-note sticky-cream tilt-r">
+        <p class="handwrite text-3xl mb-1">Reason #3</p>
+        <p class="text-xl">Somebody had to remind you.</p>
+      </div>
+      <div class="sticky-note sticky-mint tilt-l">
+        <p class="handwrite text-3xl mb-1">Reason #4</p>
+        <p class="text-xl">Apparently I care about you or something. 🙃</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- THINGS I NEED YOU TO KNOW -->
+  <section class="scroll-section fade-in">
+    <div class="text-center mb-10">
+      <h2 class="text-5xl md:text-6xl font-bold mb-2" style="color:#c97b63;">things i need you to know ✨</h2>
+      <p class="scribble text-lg">(read slowly, no skipping)</p>
+    </div>
+    <div class="space-y-8 max-w-3xl mx-auto">
+      <blockquote class="polaroid tilt-l p-6 text-xl kalam relative">
+        <div class="tape" style="top:-14px; left:30px; transform:rotate(-8deg);"></div>
+        "You spend so much time making sure everyone around you is okay that you've <span class="marker-line">forgotten to check on yourself</span>."
+      </blockquote>
+
+      <blockquote class="polaroid tilt-r p-6 text-xl kalam relative">
+        <div class="tape" style="top:-14px; right:30px; transform:rotate(6deg);"></div>
+        "You keep wondering whether you've done enough, whether you've cared enough, whether you've loved enough — when the truth is you've probably <span class="marker-line">done more than anyone realizes</span>."
+      </blockquote>
+
+      <blockquote class="polaroid tilt-l p-6 text-xl kalam relative">
+        <div class="tape" style="top:-14px; left:30px; transform:rotate(-8deg);"></div>
+        "You care deeply. You love wholeheartedly. You show up for the people you care about <em>even when nobody notices</em>."
+      </blockquote>
+
+      <blockquote class="polaroid tilt-r p-6 text-xl kalam relative">
+        <div class="tape" style="top:-14px; right:30px; transform:rotate(6deg);"></div>
+        "The fact that you're questioning whether you've done enough only proves how much you care."
+      </blockquote>
+
+      <blockquote class="polaroid tilt-l p-6 text-xl kalam relative">
+        <div class="tape" style="top:-14px; left:30px; transform:rotate(-8deg);"></div>
+        "The truth is, you've <span class="underline-wavy">been enough all along</span>. You just can't see it right now."
+      </blockquote>
+
+      <blockquote class="polaroid tilt-r p-6 text-xl kalam relative">
+        <div class="tape" style="top:-14px; right:30px; transform:rotate(6deg);"></div>
+        "And if I'm being honest — someone who wasn't enough couldn't have <span class="marker-line">changed my life</span> the way you've changed mine."
+      </blockquote>
+
+      <blockquote class="polaroid tilt-l p-6 text-xl kalam relative">
+        <div class="tape" style="top:-14px; left:30px; transform:rotate(-8deg);"></div>
+        "You never judged me. You never made me feel like I had to be someone else. You walked into my life as a colleague and somehow became <span class="underline-wavy">one of my favorite people</span>. You made life brighter simply by being yourself."
+      </blockquote>
+
+      <blockquote class="polaroid tilt-r p-6 text-xl kalam relative text-center">
+        <div class="tape" style="top:-14px; right:30px; transform:rotate(6deg);"></div>
+        "If that's not enough, Yeduuuu, I genuinely don't know what is." <span class="heart-beat inline-block">❤️</span>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- THINGS WE KNOW -->
+  <section class="scroll-section fade-in">
+    <div class="text-center mb-8">
+      <span class="ribbon">things we know about varshii 🔎</span>
+    </div>
+    <div class="ticket text-center">
+      <p class="scribble text-lg mb-4 text-gray-500">— official scientific classification —</p>
+      <div class="flex flex-wrap justify-center">
+        <span class="tag" style="--r:-3deg;">🎬 Professional K-drama Addict</span>
+        <span class="tag" style="--r:2deg;">🍫 Nutella Enthusiast</span>
+        <span class="tag" style="--r:-1deg;">🍜 Certified Foodie</span>
+        <span class="tag" style="--r:3deg;">🐶 Dog Person</span>
+        <span class="tag" style="--r:-2deg;">📣 Loud When Happy</span>
+        <span class="tag" style="--r:1deg;">☀️ Smiles Like Sunshine</span>
+        <span class="tag" style="--r:-3deg;">😈 Professional Piyuuuu Bully</span>
+        <span class="tag" style="--r:2deg;">🧸 Part-Time Child, Full-Time Cutie</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVIDENCE -->
+  <section class="scroll-section fade-in">
+    <div class="text-center mb-8">
+      <h2 class="text-5xl md:text-6xl font-bold" style="color:#c97b63;">evidence that yeduuuu is loved</h2>
+    </div>
+    <div class="max-w-2xl mx-auto sticky-note sticky-cream tilt-r text-center">
+      <p class="text-2xl kalam mb-3">📌 Someone built an entire website for you.</p>
+      <p class="text-2xl kalam mb-3">📌 You're still reading it.</p>
+      <p class="text-2xl kalam mb-5">📌 That's all the evidence I need.</p>
+      <div class="stamp">case closed ❤️</div>
+    </div>
+  </section>
+
+  <!-- SMILE SECTION -->
+  <section class="scroll-section fade-in">
+    <div class="text-center mb-8">
+      <span class="ribbon">one more thing about your smile 🌼</span>
+    </div>
+    <div class="max-w-3xl mx-auto polaroid tilt-l p-8 relative">
+      <div class="tape" style="top:-14px; left:50%; transform:translateX(-50%) rotate(-4deg);"></div>
+      <p class="kalam text-xl mb-3">"You know what's funny?</p>
+      <p class="kalam text-xl mb-3">I don't think I've ever told you this properly.</p>
+      <p class="kalam text-xl mb-3">Your smile has a <span class="marker-line">weird effect on people</span>.</p>
+      <p class="kalam text-xl mb-3">It makes bad days feel lighter.</p>
+      <p class="kalam text-xl mb-3">It makes office days more fun.</p>
+      <p class="kalam text-xl mb-3">It somehow makes ordinary moments memorable.</p>
+      <p class="kalam text-xl italic" style="color:var(--warm)">Which reminds me..."</p>
+    </div>
+  </section>
+
+  <!-- SCIENTIFIC QUESTION -->
+  <section class="scroll-section fade-in">
+    <div class="text-center mb-8">
+      <span class="ribbon">🔬 important scientific question</span>
+    </div>
+    <div class="max-w-3xl mx-auto">
+      <div class="polaroid p-6 mb-6 text-center">
+        <p class="handwrite text-3xl">"What's my favorite curve in your body?"</p>
+        <p class="scribble text-lg mt-2 text-gray-500">...take a wild guess, yeduuuu</p>
+      </div>
+
+      <details class="group" id="curveDetails">
+        <summary class="text-center">
+          <span class="doodle-btn">🤫 Reveal the answer</span>
+        </summary>
+        <div class="mt-6 sticky-note sticky-pink tilt-r">
+          <p class="kalam text-xl mb-2">......</p>
+          <p class="kalam text-xl mb-2"><strong>Yeduuuu.</strong></p>
+          <p class="kalam text-xl mb-2">Stop. 🙄</p>
+          <p class="kalam text-xl mb-2">I can literally <em>see</em> where your brain is going.</p>
+          <p class="kalam text-2xl mb-2 mt-4">It's your <span class="marker-line">smile</span>.</p>
+          <p class="kalam text-xl mb-2">Always has been.</p>
+          <p class="kalam text-xl mb-3">The one that somehow makes bad days better, office days more fun, and turns even the most ordinary moments into memories.</p>
+          <p class="kalam text-xl mb-3">My favorite thing about you, without a doubt.</p>
+          <p class="kalam text-xl italic">Now stop overthinking and continue reading. ❤️</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- BREAKING NEWS -->
+  <section class="scroll-section fade-in">
+    <div class="text-center mb-6">
+      <span class="breaking-banner">🚨 BREAKING NEWS 🚨</span>
+    </div>
+    <div class="max-w-3xl mx-auto polaroid p-6 mb-6 text-center">
+      <p class="handwrite text-3xl mb-2">"A new report has just come in."</p>
+    </div>
+
+    <details class="group" id="newsDetails">
+      <summary class="text-center">
+        <span class="doodle-btn">📂 Reveal Classified Information</span>
+      </summary>
+
+      <div class="mt-8 max-w-3xl mx-auto ticket relative">
+        <div class="text-center mb-4">
+          <span class="breaking-banner">📰 BREAKING NEWS</span>
+        </div>
+        <p class="kalam text-lg mb-3">Researchers have finally identified the reason behind <strong>Piyush's unusually good mood</strong> on certain days.</p>
+        <p class="kalam text-lg mb-3">After extensive investigation, countless observations, and several incidents involving the phrase <em>'Champa pagultadiiii,'</em> the answer has finally been revealed.</p>
+        <p class="kalam text-2xl text-center my-5" style="color:#c97b63;">It's <span class="marker-line">Varshii's smile</span>. ☀️</p>
+        <p class="kalam text-lg mb-3">Studies show that a single smile from the subject can instantly improve the atmosphere of an entire room.</p>
+        <p class="kalam text-lg mb-3 italic">Researchers are still trying to understand how someone can smile that beautifully and then immediately threaten violence.</p>
+
+        <div class="my-5 p-4 rounded-lg" style="background:#fff5e0;">
+          <p class="handwrite text-2xl mb-2">Additional findings:</p>
+          <ul class="kalam text-lg space-y-1">
+            <li>• Elite K-drama expertise.</li>
+            <li>• Suspicious foodie behavior.</li>
+            <li>• Child-like happiness.</li>
+            <li>• Professional Piyuuuu bully.</li>
+            <li>• Refuses to see how amazing she is.</li>
+          </ul>
+        </div>
+
+        <p class="kalam text-lg mb-2"><strong>The final finding shocked researchers the most:</strong></p>
+        <p class="kalam text-xl mb-4 italic" style="color:var(--warm);">Varshii has made more people feel cared for, valued, and understood than she will probably ever realize.</p>
+
+        <div class="p-4 rounded-lg" style="background:#ffe4ec;">
+          <p class="handwrite text-2xl mb-2">Scientists recommend:</p>
+          <ol class="kalam text-lg space-y-1 list-decimal pl-6">
+            <li>Eat something.</li>
+            <li>Get Nutella. 🍫</li>
+            <li>Stop doubting yourself.</li>
+            <li>Smile. 😊</li>
+          </ol>
+        </div>
+        <p class="text-center mt-5 text-3xl heart-beat">❤️</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- EMERGENCY REMINDER -->
+  <section class="scroll-section fade-in">
+    <div class="text-center mb-8">
+      <span class="ribbon">🚨 emergency reminder</span>
+    </div>
+    <div class="max-w-2xl mx-auto text-center">
+      <p class="scribble text-xl mb-4">"Press only if being dramatic 🙄"</p>
+      <button onclick="showRandomMessage()" class="doodle-btn">🆘 Press the Button</button>
+      <div id="randomMsgBox" class="messageBox mt-8 sticky-note sticky-peach tilt-r p-6">
+        <span id="randomMsg">... waiting for dramatic behavior ...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIDDEN MESSAGE -->
+  <section class="scroll-section fade-in">
+    <div class="text-center mb-6">
+      <span class="ribbon">🌙 hidden message</span>
+    </div>
+    <div class="max-w-2xl mx-auto text-center">
+      <p class="scribble text-xl mb-4 italic">"Click only if today has been difficult."</p>
+      <button onclick="revealHidden()" class="doodle-btn">🤍 Open it</button>
+      <div id="hiddenBox" class="hidden-blur mt-8 sticky-note sticky-mint tilt-l p-6 text-center">
+        <p class="kalam text-xl">"The people who truly know you have <span class="marker-line">never once doubted</span> your ability to love, care, or make a difference.</p>
+        <p class="kalam text-xl mt-3">So maybe it's time <em>you</em> stopped doubting it too." ❤️</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL SECTION -->
+  <section class="scroll-section fade-in">
+    <div class="text-center mb-8">
+      <span class="ribbon">✨ final section ✨</span>
+    </div>
+    <div class="max-w-3xl mx-auto text-center">
+      <p class="scribble text-lg mb-4">click to reveal, one at a time 👇</p>
+      <button onclick="revealFinal()" class="doodle-btn mb-10">💌 Next line</button>
+
+      <div id="finalLines" class="space-y-6 text-left">
+        <p class="final-line big-line">Dear Yeduuuu, ❤️</p>
+        <p class="final-line big-line">One day you'll look back at this version of yourself and realize you were carrying so much more than anyone knew.</p>
+        <p class="final-line big-line">You'll realize that you were never inadequate.</p>
+        <p class="final-line big-line">You'll realise that you were never difficult to love.</p>
+        <p class="final-line big-line">You'll realise that you were never "not enough."</p>
+        <p class="final-line big-line">And you'll realise that all along, you were <span class="marker-line">far stronger</span> than you gave yourself credit for.</p>
+        <p class="final-line big-line">Until then, I'll keep reminding you.</p>
+        <p class="final-line big-line italic" style="color:var(--warm);">And if you forget again...</p>
+        <p class="final-line champa text-center">CHAMPA PAGULTADIIII 😤</p>
+        <p class="final-line big-line text-center">Now stop being so hard on yourself.</p>
+        <p class="final-line big-line text-center">The world is already lucky to have a Varshii in it. ❤️</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="text-center pt-10 pb-16">
+    <div class="inline-block polaroid tilt-l p-6">
+      <p class="kalam text-lg italic">Made with care for one very stubborn Yeduuuu.</p>
+      <p class="text-2xl mt-2">🌸 ❤️ ✨</p>
+      <p class="scribble mt-2" style="color:var(--warm);">— Piyuuuu</p>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  // fade-in on scroll
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('show'); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // random messages
+  const messages = [
+    "You have always been enough. ❤️",
+    "The world is lucky to have a Varshii. 🌍✨",
+    "Go get Nutella. 🍫",
+    "Your smile is somebody's favorite. ☀️",
+    "Yeduuuu, behave. 🙄",
+    "Stop being mean to yourself. 💗",
+    "You are loved. Yes, you. 💌",
+    "Breathe. You're doing better than you think. 🌷"
+  ];
+  let lastIdx = -1;
+  function showRandomMessage(){
+    const box = document.getElementById('randomMsg');
+    let i;
+    do { i = Math.floor(Math.random()*messages.length); } while(i === lastIdx);
+    lastIdx = i;
+    box.style.opacity = 0;
+    setTimeout(()=>{
+      box.textContent = messages[i];
+      box.style.opacity = 1;
+    }, 250);
+  }
+
+  function revealHidden(){
+    document.getElementById('hiddenBox').classList.add('revealed');
+  }
+
+  // final lines reveal
+  const lines = document.querySelectorAll('.final-line');
+  lines.forEach(l => { l.style.opacity = 0; l.style.transform='translateY(20px)'; l.style.transition='all .8s ease';});
+  let lineIdx = 0;
+  function revealFinal(){
+    if(lineIdx < lines.length){
+      lines[lineIdx].style.opacity = 1;
+      lines[lineIdx].style.transform = 'translateY(0)';
+      lines[lineIdx].scrollIntoView({behavior:'smooth', block:'center'});
+      lineIdx++;
+    } else {
+      // confetti hearts
+      burstHearts();
+    }
+  }
+
+  function burstHearts(){
+    const symbols = ['❤️','💖','✨','🌸','⭐','💗'];
+    for(let i=0;i<30;i++){
+      const s = document.createElement('div');
+      s.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+      s.style.position='fixed';
+      s.style.left = Math.random()*100 + 'vw';
+      s.style.top = '-30px';
+      s.style.fontSize = (1 + Math.random()*1.5) + 'rem';
+      s.style.zIndex = 9999;
+      s.style.pointerEvents='none';
+      s.style.transition = 'transform 3s ease-in, opacity 3s ease-in';
+      document.body.appendChild(s);
+      requestAnimationFrame(()=>{
+        s.style.transform = `translateY(${window.innerHeight+60}px) rotate(${Math.random()*720-360}deg)`;
+        s.style.opacity = 0;
+      });
+      setTimeout(()=>s.remove(), 3200);
+    }
+  }
+</script>
+</body>
+</html>
